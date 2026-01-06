@@ -1,1 +1,296 @@
 /* You can add global styles to this file, and also import other style files */
+:root {
+  /* either --dark-mode or --no-dark-mode */
+  --color-scheme: var(--dark-mode);
+
+  --fs-300: clamp(0.94rem, calc(0.92rem + 0.08vw), 0.98rem);
+  --fs-400: clamp(1.13rem, calc(1.06rem + 0.33vw), 1.31rem);
+  --fs-500: clamp(1.35rem, calc(1.21rem + 0.69vw), 1.75rem);
+  --fs-600: clamp(1.62rem, calc(1.37rem + 1.24vw), 2.33rem);
+  --fs-700: clamp(1.94rem, calc(1.54rem + 2.03vw), 3.11rem);
+  --fs-800: clamp(2.33rem, calc(1.7rem + 3.15vw), 4.14rem);
+  --fs-900: clamp(2.8rem, calc(1.85rem + 4.74vw), 5.52rem);
+
+  --clr-primary-300: hsl(219, 76%, 55%);
+  --clr-primary-400: hsl(219, 76%, 40%);
+  --clr-primary-500: hsl(219, 76%, 25%);
+  --clr-secondary-300: hsl(269, 75%, 55%);
+  --clr-secondary-400: hsl(269, 75%, 40%);
+  --clr-secondary-500: hsl(269, 75%, 25%);
+  --clr-accent-300: hsl(358, 72%, 65%);
+  --clr-accent-400: hsl(358, 72%, 50%);
+  --clr-accent-500: hsl(358, 72%, 35%);
+
+  /* settings */
+  --no-dark-mode: light;
+  --dark-mode: dark light;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  color-scheme: var(--color-scheme);
+  scroll-behavior: smooth;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  font-size: var(--fs-300);
+  line-height: 1.5;
+  text-rendering: optimizeSpeed;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: var(--fw-700);
+}
+/* Remove list styles on ul, ol elements with a list role, which suggests default styling will be removed */
+ul {
+  list-style: none;
+}
+
+/* A elements that don't have a class get default styles */
+a {
+  color: green;
+  text-decoration: none;
+}
+a:hover,
+a:focus {
+  color: #555;
+}
+/* Make images easier to work with */
+img,
+picture {
+  max-width: 100%;
+  display: block;
+}
+/* Uttility classes */
+.container {
+  width: min(85%, 100% - 2rem);
+  margin-inline: auto;
+}
+/* Remove default margin */
+body,
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+blockquote,
+dl,
+dd {
+  margin: 0;
+}
+
+article {
+  padding: 1rem 0;
+}
+
+p {
+  font-size: var(--fs-400);
+}
+
+/* Start css for app */
+:host {
+  display: block;
+  height: 100dvh; /* ✅ dynamic viewport */
+}
+/* Toolbar */
+.app-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* Content area */
+.app-content {
+  height: calc(100dvh - 64px); /* toolbar height */
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Root hero container */
+.hero {
+  min-height: 100dvh; /* ✅ FIXES MOBILE SCROLL */
+  display: grid;
+  place-items: center;
+  /* background: linear-gradient(135deg, #0f0f0f, #1a1a1a); */
+  color: #fff;
+  padding: clamp(1rem, 5vw, 3rem);
+  box-sizing: border-box;
+}
+
+/* Content */
+.hero-content {
+  max-width: 720px;
+  text-align: center;
+}
+
+/* Headline */
+.hero-content h1 {
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  line-height: 1.1;
+  margin-bottom: 1rem;
+}
+
+/* Subtitle */
+.hero-content p {
+  font-size: clamp(1rem, 3.5vw, 1.25rem);
+  opacity: 0.85;
+  margin-bottom: 2rem;
+}
+
+/* CTA buttons */
+.cta {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ===== Base Mobile Button ===== */
+.mobile-btn {
+  appearance: none;
+  border: none;
+  outline: none;
+  cursor: pointer;
+
+  /* Bigger mobile size */
+  /* min-height: 50px;  ⬅ slightly bigger than Material 48px
+  padding: 0 24px; */
+  /* Mobile-friendly tap target */
+  /* min-height: 3.125rem; ≈ 50px */
+  min-height: 2.8rem;
+  padding-inline: 1.5rem; /* ≈ 24px */
+
+  /* Scalable typography */
+  font-size: clamp(1rem, 2.5vw, 1.0625rem); /* 16px → 17px */
+  font-weight: 600;
+  letter-spacing: 0.02em; /* scalable */
+
+  /* border-radius: 12px; Android + iOS sweet spot */
+  /* Radius scales with text */
+  border-radius: 0.75rem; /* ≈ 12px */
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  white-space: nowrap;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+
+  transition: background-color 0.2s ease, box-shadow 0.2s ease,
+    transform 0.1s ease;
+}
+/* ===== Primary (Filled) ===== */
+.mobile-btn.primary {
+  background-color: #673ab7; /* Material Deep Purple */
+  color: #ffffff;
+
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* Press feedback */
+.mobile-btn.primary:active {
+  transform: scale(0.97);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.25);
+}
+
+/* ===== Outline / Secondary ===== */
+.mobile-btn.outline {
+  background: transparent;
+  color: #673ab7;
+
+  border: 2px solid rgba(103, 58, 183, 0.6);
+}
+
+/* Tap feedback */
+.mobile-btn.outline:active {
+  background: rgba(103, 58, 183, 0.12);
+  transform: scale(0.97);
+}
+
+/* ===== Disabled ===== */
+.mobile-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* new css for shell  */
+/* App shell */
+.app-shell {
+  height: 100dvh;
+}
+
+/* ===== Toolbar ===== */
+.app-toolbar {
+  position: sticky;
+  top: env(safe-area-inset-top); /* notch safe */
+  z-index: 1000;
+}
+
+.title {
+  margin-left: 0.75rem;
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+/* ===== Content ===== */
+.app-content {
+  height: calc(100dvh - 56px);
+  overflow-y: auto;
+  /* padding: 1rem; fix out side space */
+  box-sizing: border-box;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* ===== Sidebar ===== */
+.app-sidenav {
+  width: 16rem; /* 256px */
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Sidebar header */
+.sidenav-header {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  padding: 0 1rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  background: #673ab7;
+  color: white;
+}
+
+/* ===== Nav items ===== */
+.mat-mdc-list-item {
+  min-height: 3.25rem; /* ~52px tap target */
+  font-size: 1rem;
+}
+
+/* Icon spacing */
+.mat-mdc-list-item mat-icon {
+  margin-right: 1rem;
+}
+
+/* ===== Active Route Highlight ===== */
+.active-link {
+  background: rgba(103, 58, 183, 0.12);
+}
+
+.active-link mat-icon,
+.active-link span {
+  color: #673ab7;
+  font-weight: 600;
+}

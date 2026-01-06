@@ -1,0 +1,150 @@
+<div class="grid__container">
+  <ng-container *ngIf="filteredRecipes$ | async as recipes; else loading">
+    <mat-card
+      class="example-card"
+      *ngFor="let recipe of recipes; trackBy: trackById"
+      (click)="openRecipe(recipe.id)"
+    >
+      <mat-card-header>
+        <div mat-card-avatar class="avatar">
+          <mat-icon>restaurant</mat-icon>
+        </div>
+
+        <mat-card-title>{{ recipe.name }}</mat-card-title>
+        <mat-card-subtitle>
+          {{ recipe.cuisine }} · {{ recipe.difficulty }}
+        </mat-card-subtitle>
+      </mat-card-header>
+
+      <img
+        mat-card-image
+        [src]="recipe.image"
+        [alt]="recipe.name"
+        loading="lazy"
+      />
+
+      <mat-card-content>
+        <p class="description">
+          ⏱ Prep: {{ recipe.prepTimeMinutes }} min · 🍳 Cook:
+          {{ recipe.cookTimeMinutes }} min · 🍽 Serves: {{ recipe.servings }}
+        </p>
+
+        <p class="rating">⭐ {{ recipe.rating }} / 5</p>
+      </mat-card-content>
+
+      <mat-card-actions>
+        <button mat-icon-button color="warn">
+          <mat-icon>favorite</mat-icon>
+        </button>
+
+        <button mat-icon-button color="primary">
+          <mat-icon>share</mat-icon>
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </ng-container>
+  <ng-template #loading>
+    <mat-card class="example-card skeleton" *ngFor="let i of [1, 2, 3, 4]">
+      <div class="skeleton-image"></div>
+      <div class="skeleton-text short"></div>
+      <div class="skeleton-text"></div>
+    </mat-card>
+  </ng-template>
+</div>
+
+<section class="grid__container">
+  @for (card of cards$ | async; track card) {
+  <mat-card class="example-card">
+    <mat-card-header>
+      <div mat-card-avatar class="example-header-image"></div>
+      <mat-card-title>Shiba Inu</mat-card-title>
+      <mat-card-subtitle>Dog Breed</mat-card-subtitle>
+    </mat-card-header>
+    <img
+      mat-card-image
+      src="https://material.angular.io/assets/img/examples/shiba2.jpg"
+      alt="Photo of a Shiba Inu"
+    />
+    <mat-card-content>
+      <p>
+        The Shiba Inu is the smallest of the six original and distinct spitz
+        breeds of dog from Japan. A small, agile dog that copes very well with
+        mountainous terrain, the Shiba Inu was originally bred for hunting.
+      </p>
+    </mat-card-content>
+    <mat-card-actions>
+      <button mat-icon-button color="warn">
+        <mat-icon>favorite</mat-icon>
+      </button>
+      <button mat-icon-button color="primary">
+        <mat-icon>share</mat-icon>
+      </button>
+    </mat-card-actions>
+  </mat-card>
+  }
+</section>
+
+<div class="grid-container">
+  <mat-grid-list cols="2" rowHeight="fit" gutterSize="16">
+    @for (card of cards$ | async; track card) {
+    <mat-grid-tile [colspan]="card.cols" [rowspan]="card.rows">
+      <!-- <mat-card class="dashboard-card">
+        <mat-card-header>
+          <div mat-card-avatar class="example-header-image"></div>
+          <mat-card-title>
+            {{ card.title }}
+          </mat-card-title>
+          <mat-card-subtitle>
+            {{ card.description }}
+          </mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content class="dashboard-card-content"> </mat-card-content>
+      </mat-card> -->
+    </mat-grid-tile>
+    <!-- <mat-grid-tile [colspan]="card.cols" [rowspan]="card.rows">
+      <mat-card class="dashboard-card">
+        <mat-card-header>
+          <mat-card-title class="card-title">
+            <mat-icon class="card-title-icon">
+              {{ card.icon }}
+            </mat-icon>
+            {{ card.title }}
+          </mat-card-title>
+        </mat-card-header>
+
+        <mat-card-content class="dashboard-card-content">
+          <p class="card-description">
+            {{ card.description }}
+          </p>
+
+          <div class="card-extra">
+            <mat-icon class="card-extra-icon">smartphone</mat-icon>
+            <span class="card-extra-text">
+              Optimized for mobile experience and quick access on your phone.
+            </span>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </mat-grid-tile> -->
+    }
+  </mat-grid-list>
+</div>
+<!-- <section class="dashboard">
+  <mat-card class="dashboard-card" *ngFor="let card of settingsCards">
+    <mat-card-header>
+      <mat-card-title>
+        {{ card.title }}
+      </mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content class="dashboard-card-content">
+      <p class="description">
+        {{ card.description }}
+      </p>
+
+      <button mat-stroked-button color="primary" class="action-btn">
+        Open
+      </button>
+    </mat-card-content>
+  </mat-card>
+</section> -->
